@@ -1,0 +1,80 @@
+
+{% extends 'customers/base.html' %}
+
+{% block title %}Dashboard | ChurnTrack{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Dashboard</h1>
+    <p>Overview of your customer data</p>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card total">
+        <h3>Total Customers</h3>
+        <h2>{{ total_customers }}</h2>
+    </div>
+
+    <div class="stat-card active">
+        <h3>Active Customers</h3>
+        <h2>{{ retained_customers }}</h2>
+    </div>
+
+    <div class="stat-card churned">
+        <h3>Churned Customers</h3>
+        <h2>{{ churned_customers }}</h2>
+    </div>
+
+</div>
+
+<div class="panel">
+    <h2>Welcome to Customer Retention System</h2>
+    <p>
+        Manage customer records, monitor customer activity
+        and understand customer retention through reports.
+    </p>
+</div>
+
+<div class="panel">
+    <h2>Recent Customers</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer ID</th>
+                    <th>Tenure</th>
+                    <th>Contract</th>
+                    <th>Monthly Charges</th>
+                    <th>Churn Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for customer in recent_customers %}
+                <tr>
+                    <td>{{ customer.customerID }}</td>
+                    <td>{{ customer.tenure }} months</td>
+                    <td>{{ customer.Contract }}</td>
+                    <td>₹{{ customer.MonthlyCharges }}</td>
+                    <td>
+                        {% if customer.Churn == 'Yes' %}
+                            <span class="status churned">Churned</span>
+                        {% else %}
+                            <span class="status active">Active</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">No customers found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

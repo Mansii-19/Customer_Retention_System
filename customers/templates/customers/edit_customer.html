@@ -1,0 +1,40 @@
+
+{% extends 'customers/base.html' %}
+
+{% block title %}Edit Customer | ChurnTrack{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Edit Customer</h1>
+    <p>Update details for {{ customer.customerID }}</p>
+</div>
+
+<div class="panel">
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-grid">
+            {% for field in form %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <small class="error">{{ field.errors }}</small>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div style="margin-top:25px;">
+            <button type="submit" class="btn">Update Customer</button>
+            <a href="{% url 'customer_list' %}" class="btn">Cancel</a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

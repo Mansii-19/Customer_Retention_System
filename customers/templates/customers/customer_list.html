@@ -1,0 +1,128 @@
+
+{% extends 'customers/base.html' %}
+
+{% block title %}Customer Management | ChurnTrack{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Customer Management</h1>
+    <p>View, search and manage customer details</p>
+
+    <a href="{% url 'add_customer' %}" class="btn">
+        + Add Customer
+    </a>
+</div>
+
+<div class="panel">
+
+    <form method="GET" action="{% url 'customer_list' %}"
+          style="display:flex; gap:10px; margin-bottom:20px;">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search Customer ID, Gender, Contract..."
+            value="{{ search_query }}"
+            style="flex:1; padding:12px; border:1px solid #ddd; border-radius:7px;"
+        >
+
+        <button type="submit" class="btn">Search</button>
+
+        <a href="{% url 'customer_list' %}" class="btn">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer ID</th>
+                    <th>Gender</th>
+                    <th>Tenure</th>
+                    <th>Contract</th>
+                    <th>Monthly Charges</th>
+                    <th>Total Charges</th>
+                    <th>Churn Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for customer in page_obj %}
+                <tr>
+                    <td>{{ customer.customerID }}</td>
+                    <td>{{ customer.gender }}</td>
+                    <td>{{ customer.tenure }} months</td>
+                    <td>{{ customer.Contract }}</td>
+                    <td>₹{{ customer.MonthlyCharges }}</td>
+                    <td>₹{{ customer.TotalCharges }}</td>
+
+                    <td>
+                        {% if customer.Churn == 'Yes' %}
+                            <span class="status churned">Churned</span>
+                        {% else %}
+                            <span class="status active">Active</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <a href="{% url 'edit_customer' customer.id %}" class="btn">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete_customer' customer.id %}" class="btn btn-danger">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="8">No customers found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+
+        <p>
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            | Total matching customers: {{ page_obj.paginator.count }}
+        </p>
+
+        <div>
+            {% if page_obj.has_previous %}
+                <a class="btn"
+                   href="?search={{ search_query|urlencode }}&page=1">
+                    First
+                </a>
+
+                <a class="btn"
+                   href="?search={{ search_query|urlencode }}&page={{ page_obj.previous_page_number }}">
+                    Previous
+                </a>
+            {% endif %}
+
+            {% if page_obj.has_next %}
+                <a class="btn"
+                   href="?search={{ search_query|urlencode }}&page={{ page_obj.next_page_number }}">
+                    Next
+                </a>
+
+                <a class="btn"
+                   href="?search={{ search_query|urlencode }}&page={{ page_obj.paginator.num_pages }}">
+                    Last
+                </a>
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

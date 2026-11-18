@@ -1,0 +1,103 @@
+
+{% extends 'customers/base.html' %}
+
+{% block title %}Customer Insights | ChurnTrack{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Customer Insights</h1>
+    <p>Understand your customer database through statistics.</p>
+</div>
+
+<!-- Summary Cards -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <h3>Total Customers</h3>
+        <h2>{{ total_customers }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Retained Customers</h3>
+        <h2>{{ retained_customers }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Churned Customers</h3>
+        <h2>{{ churned_customers }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Churn Percentage</h3>
+        <h2>{{ churn_percentage }}%</h2>
+    </div>
+
+</div>
+
+<!-- Average Statistics -->
+<div class="insights-grid">
+
+    <div class="panel">
+        <h3>Average Monthly Charges</h3>
+        <h2>₹{{ average_monthly_charges|floatformat:2 }}</h2>
+    </div>
+
+    <div class="panel">
+        <h3>Average Customer Tenure</h3>
+        <h2>{{ average_tenure|floatformat:1 }} months</h2>
+    </div>
+
+</div>
+
+<!-- Gender Analysis -->
+<div class="panel insight-panel">
+    <h2>Customers by Gender</h2>
+
+    {% for item in gender_stats %}
+    <div class="bar-item">
+        <div class="bar-label">
+            <span>{{ item.gender }}</span>
+            <span>{{ item.total }} ({{ item.percentage }}%)</span>
+        </div>
+
+        <div class="bar-background">
+           <div class="bar-fill" style="width: {{ item.percentage }}%;"></div>
+        </div>
+    </div>
+    {% empty %}
+        <p>No gender data available.</p>
+    {% endfor %}
+</div>
+
+<!-- Contract Analysis -->
+<div class="panel insight-panel">
+    <h2>Customers by Contract Type</h2>
+
+    {% for item in contract_stats %}
+    <div class="bar-item">
+        <div class="bar-label">
+            <span>{{ item.Contract }}</span>
+            <span>{{ item.total }} ({{ item.percentage }}%)</span>
+        </div>
+
+        <div class="bar-background">
+            <div class="bar-fill" style="width: {{ item.percentage }}%;"></div>
+            
+        </div>
+    </div>
+    {% empty %}
+        <p>No contract data available.</p>
+    {% endfor %}
+</div>
+
+<!-- Customer Retention -->
+<div class="panel insight-panel">
+    <h2>Customer Retention Overview</h2>
+
+    <p>Retained Customers: {{ retained_customers }}</p>
+    <p>Churned Customers: {{ churned_customers }}</p>
+    <p>Churn Percentage: {{ churn_percentage }}%</p>
+</div>
+
+{% endblock %}

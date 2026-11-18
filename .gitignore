@@ -1,0 +1,29 @@
+
+# Virtual environments
+.venv/
+.venv_old/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Django generated files
+staticfiles/
+media/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+ # Local SQLite database
+db.sqlite3
+
+# Dataset and preprocessing files
+data/
+data_preprocessing.py
