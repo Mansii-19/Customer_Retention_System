@@ -2,7 +2,7 @@ Customer Retention System
 
 Project Overview
 
-Customer Retention System is a web-based application developed using Python and Django to manage customer information and support customer retention activities.
+Customer Retention System is a web-based application developed using Python and Django to manage customer information and support customer retention activities. It uses MySQL as its database for storing customer records.
 
 Technologies Used
 
@@ -17,16 +17,24 @@ Features
 
 - Customer management
 - Customer information storage
-- [Add your implemented features here]
+- Database integration using MySQL
+- Web-based application interface
 
 Project Structure
 
-- "config/" – Django project configuration
-- "customers/" – Customer application
-- "manage.py" – Django management utility
-- "requirements.txt" – Project dependencies
+Customer_Retention_System/
+│
+├── config/             # Django project configuration
+├── customers/          # Customer application
+├── manage.py           # Django management utility
+├── requirements.txt    # Project dependencies
+├── .env.example        # Sample environment variables
+├── .gitignore          # Files excluded from Git
+└── README.md           # Project documentation
 
 Prerequisites
+
+Make sure you have installed:
 
 - Python
 - MySQL Server
@@ -34,51 +42,68 @@ Prerequisites
 
 Installation and Setup
 
-1. Clone the repository:
-   
-   "git clone YOUR_GITHUB_REPOSITORY_URL"
+1. Clone the repository
 
-2. Navigate into the project directory:
-   
-   "cd Customer_Retention_System"
+git clone https://github.com/Mansii-19/Customer_Retention_System.git
 
-3. Create a virtual environment:
-   
-   "python -m venv venv"
+2. Navigate to the project directory
 
-4. Activate the environment:
-   
-   Windows:
-   "venv\Scripts\activate"
+cd Customer_Retention_System
 
-5. Install dependencies:
-   
-   "pip install -r requirements.txt"
+3. Create a virtual environment
 
-6. Configure your environment variables using ".env.example".
+python -m venv venv
 
-7. Create the MySQL database and configure its credentials.
+4. Activate the virtual environment
 
-8. Apply migrations:
-   
-   "python manage.py migrate"
+For Windows:
 
-9. Start the development server:
-   
-   "python manage.py runserver"
+venv\Scripts\activate
 
-10. Open:
+5. Install dependencies
 
-"http://127.0.0.1:8000/"
+pip install -r requirements.txt
+
+6. Configure environment variables
+
+Create a ".env" file by copying ".env.example".
+
+For Windows:
+
+copy .env.example .env
+
+Update the environment variables in ".env" according to your local configuration.
+
+Note: Never upload your actual ".env" file or secret credentials to GitHub.
+
+7. Configure the MySQL database
+
+Make sure MySQL Server is running.
+
+Create a database named "django_db":
+
+CREATE DATABASE django_db;
+
+Update the database credentials in your ".env" file.
+
+8. Apply database migrations
+
+python manage.py migrate
+
+9. Start the development server
+
+python manage.py runserver
+
+10. Open the application
+
+Open the following URL in your browser:
+
+http://127.0.0.1:8000/
 
 Database
 
-The project uses MySQL as its database.
+The project uses MySQL for storing customer information. Database credentials are configured through environment variables.
 
-Project Status
+Project Status - completed
 
-Update this section according to the actual completion status of the project.
 
-Author
-
-MCA Student, PCCOE
